@@ -1,0 +1,163 @@
+<h3 style="text-align: center;">{{ headerTitle }}</h3>
+<form [formGroup]="volunteerForm" class="volunteer-form">
+
+  <!-- <mat-card style="background-color: whitesmoke;padding: 0.5rem;">
+    <mat-card-title style="font-weight: 500;">{{ headerTitle }}</mat-card-title>
+    <mat-card-subtitle style="font-weight: 300;">Register to be listed as a volunteer on our directory. We’ll review and approve.</mat-card-subtitle>
+  </mat-card> -->
+
+  <!-- ================= ROW 1 ================= -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Role </mat-label>
+      <mat-select formControlName="role">
+        <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="isRequiredError('role')">Role is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Title </mat-label>
+      <mat-select formControlName="title">
+        <mat-option *ngFor="let t of titles" [value]="t">{{ t }}</mat-option>
+      </mat-select>
+      <mat-error *ngIf="isRequiredError('title')">Title is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>First Name </mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-error *ngIf="isRequiredError('firstName')">First Name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name </mat-label>
+      <input matInput formControlName="lastName" />
+      <mat-error *ngIf="isRequiredError('lastName')">Last Name is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- ================= ROW 2 ================= -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Email </mat-label>
+      <input matInput formControlName="email" />
+      <mat-error *ngIf="isRequiredError('email')">Email is required</mat-error>
+      <mat-error *ngIf="isEmailError('email')">Enter a valid email</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Postal Code</mat-label>
+      <input matInput formControlName="postalCode" />
+    </mat-form-field>
+  </div>
+
+  <!-- ================= ROW 3 ================= -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Country </mat-label>
+      <mat-select formControlName="country">
+        <mat-option value="India">India</mat-option>
+      </mat-select>
+      <mat-error *ngIf="isRequiredError('country')">Country is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>State </mat-label>
+      <mat-select formControlName="state"><mat-option value="Ulhasnagar">Ulhasnagar</mat-option></mat-select>
+      <mat-error *ngIf="isRequiredError('state')">State is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>City </mat-label>
+      <mat-select formControlName="city"><mat-option value="Ulhasnagar">Ulhasnagar</mat-option></mat-select>
+      <mat-error *ngIf="isRequiredError('city')">City is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Address -->
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Address</mat-label>
+    <textarea matInput rows="2" formControlName="address"></textarea>
+  </mat-form-field>
+
+  <!-- Skills / Availability / Work Areas -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Skills & Experience</mat-label>
+      <textarea matInput rows="2" formControlName="skills"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Availability</mat-label>
+      <input matInput formControlName="availability" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Areas willing to work</mat-label>
+      <input matInput formControlName="workAreas" />
+    </mat-form-field>
+  </div>
+
+  <!-- Social -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Website</mat-label>
+      <input matInput formControlName="website" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Facebook</mat-label>
+      <input matInput formControlName="facebook" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Instagram</mat-label>
+      <input matInput formControlName="instagram" />
+    </mat-form-field>
+  </div>
+
+  <!-- Files -->
+  <div class="grid">
+    <div >
+      <mat-label>Avatar</mat-label>
+      <input style="border: 1px solid gray;padding: 0.5rem;border-radius: 5px;margin-left: 5px;" type="file" (change)="onFileChange($event, 'avatar')" />
+      <div *ngIf="isEditMode">
+        
+        <img [src]="'http://localhost:3000/uploads/'+avatarFile" style="width: 17rem;height: 10rem;border-radius: 20px;" alt="No images" >
+      </div>
+    </div>
+
+    <div >
+      <mat-label>Gallery</mat-label>
+      <input style="border: 1px solid gray;padding: 0.5rem;border-radius: 5px;margin-left: 5px;"  type="file" multiple (change)="onFileChange($event, 'gallery')" />
+      <div *ngIf="isEditMode">
+        
+        <img [src]="'http://localhost:3000/uploads/'+img" style="width: 17rem;height: 10rem;border-radius: 20px;" alt="No images" *ngFor="let img of galleryFiles">
+      </div>
+    </div>
+  </div>
+
+  <mat-checkbox formControlName="linkedGroup">Linked to any group / org?</mat-checkbox>
+
+  <!-- Login -->
+  <div class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input type="password" matInput formControlName="password" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Confirm Password</mat-label>
+      <input type="password" matInput formControlName="confirmPassword" />
+      <mat-error *ngIf="checkPasswordMismatch()">Passwords do not match</mat-error>
+    </mat-form-field>
+  </div>
+
+  <button mat-raised-button color="primary" (click)="submitForm()">{{ submitButtonText }}</button>
+</form>

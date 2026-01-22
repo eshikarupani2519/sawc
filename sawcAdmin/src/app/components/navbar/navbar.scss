@@ -1,0 +1,56 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* LEFT */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  height: 36px;
+}
+
+/* CENTER */
+.center {
+  display: flex;
+  gap: 1rem;
+}
+
+/* RIGHT */
+.right {
+  display: flex;
+  align-items: center;
+}
+
+/* 🔹 HAMBURGER (hidden on desktop) */
+.menu-btn {
+  display: none;
+}
+
+/* 🔹 MOBILE MENU */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* 🔹 RESPONSIVE */
+@media (max-width: 768px) {
+  .center {
+    display: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+}

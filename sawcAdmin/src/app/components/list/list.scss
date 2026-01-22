@@ -1,0 +1,42 @@
+
+.container{
+    width: 90vw;
+    padding: 2 rem;
+    margin: auto;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.approved { background: #2e7d32; border: 1px solid #2e7d32;padding: 0.2rem;}
+.rejected { background: #c62828;  border: 1px solid #c62828;padding: 0.2rem; }
+.pending  { background: #f9a825;  border: 1px solid #f9a825;padding: 0.2rem; }
+
+button {
+  border-radius: 20px;
+  margin-right: 6px;
+ 
+}
+
+.approve {
+  background: green;
+  border-radius: 0;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  border: 2px solid green;
+  color: white;
+  margin-right: 0;
+  
+}
+.reject{
+    border-radius: 0;
+    border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+    background: red;
+    border: 2px solid red;
+  color: white;
+}

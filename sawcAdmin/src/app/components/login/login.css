@@ -1,0 +1,21 @@
+.login-card {
+  max-width: 420px;
+  margin: 3rem auto;
+}
+.navbar{
+  display:none;
+}
+mat-form-field {
+  width: 100%;
+}
+mat-card-title{
+  padding:1rem;
+
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+

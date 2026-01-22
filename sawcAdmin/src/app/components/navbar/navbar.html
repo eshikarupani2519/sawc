@@ -1,0 +1,32 @@
+<mat-toolbar color="primary" class="navbar">
+  <!-- LEFT -->
+  <div class="left">
+   
+    <img src="/sawcLogo.png" alt="SAWC Logo" class="logo" (click)="routeToPage('dashboard')"/>
+    <span class="greeting" style="font-weight: 500;">HELLO, ADMIN</span>
+  </div>
+
+  <!-- CENTER -->
+  <div class="center" >
+    <a mat-button (click)="routeToPage('ngos')" style="font-size: 1rem;">NGOs List</a>
+    <a mat-button (click)="routeToPage('volunteers')" style="font-size: 1rem;">Volunteers List</a>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <button mat-raised-button color="accent" (click)="logout()">
+      Logout
+    </button>
+     <button
+      mat-icon-button
+      class="menu-btn"
+      (click)="toggleMenu()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+<div class="mobile-menu" *ngIf="isMenuOpen">
+  <button mat-button (click)="routeToPage('ngos')">NGOs List</button>
+  <button mat-button (click)="routeToPage('volunteers')">Volunteers List</button>
+</div>

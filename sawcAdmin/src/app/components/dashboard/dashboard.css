@@ -1,0 +1,21 @@
+.dashboard {
+  display: grid;
+  padding:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  text-align: center;
+  background-color: rgb(247, 246, 246);
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.label {
+  margin-top: 0.25rem;
+  color: rgba(0, 0, 0, 0.6);
+}

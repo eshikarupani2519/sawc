@@ -1,0 +1,59 @@
+<!-- <mat-card style="width: 50%;background-color: rgb(224, 245, 253);margin: auto;margin-top: 3rem;padding: 1rem;">
+  <mat-card-title style="text-align: center;">Login</mat-card-title>
+
+  <form [formGroup]="loginForm" style="display: flex;flex-direction: column;padding: 1rem;" (ngSubmit)="submitForm()">
+    <mat-form-field appearance="outline" >
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+    </mat-form-field>
+    <p class="errors" style="color: red;font-weight: 500;" *ngIf="isRequired('email')">Email is required</p>
+    <p class="errors"  style="color: red;font-weight: 500;" *ngIf="isEmailValid('email')">Email should be valid</p>
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+    </mat-form-field>
+    <p class="errors" style="color: red;font-weight: 500;" *ngIf="isRequired('email')">Email is required</p>
+    
+    <a class="forgot-link" style="color: dodgerblue;margin-bottom: 10px;" (click)="navigateToForgotPW()">
+      Forgot password?
+    </a>
+
+    <button mat-raised-button style="width: fit-content;margin: auto;">
+      Login
+    </button>
+  </form>
+</mat-card> -->
+
+<mat-card class="login-card">
+ 
+    <mat-card-title style="text-align: center;">Login</mat-card-title>
+ 
+
+  <mat-card-content>
+    <form [formGroup]="loginForm" (ngSubmit)="submitForm()">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+        
+      </mat-form-field>
+      <mat-error *ngIf="isRequired('email')">Email is required</mat-error>
+        <mat-error *ngIf="isEmailValid('email')">Email should be valid</mat-error>
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+        
+      </mat-form-field>
+<mat-error *ngIf="isRequired('password')">Password is required</mat-error>
+      <div class="actions">
+        <button mat-button type="button" >
+          Forgot password?
+        </button>
+
+        <button mat-raised-button color="primary" type="submit">
+          Login
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+

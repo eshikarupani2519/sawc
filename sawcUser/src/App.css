@@ -1,0 +1,92 @@
+
+.swiper-button-prev,.swiper-button-next{
+   display:none;
+}
+a{
+   border-radius:50px;
+   
+}
+
+/* -------------------------------------------
+   CTAS (Buttons)
+-------------------------------------------- */
+.hero-cta-primary {
+  background: #0b7f61 !important;
+  color: white !important;
+  padding: 12px 26px !important;
+  border-radius: 30px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+}
+
+.hero-cta-primary:hover {
+  background: #08694f !important;
+}
+
+.hero-cta-secondary {
+  background: #f3f3ff !important;
+  color: #3b3bd9 !important;
+  padding: 12px 26px !important;
+  border-radius: 30px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+}
+
+.hero-cta-secondary:hover {
+  background: #e8e8ff !important;
+}
+
+/* -------------------------------------------
+   RIGHT SIDE CARD
+-------------------------------------------- */
+.hero-card {
+  background: #ffffff;
+  padding: 24px;
+  width: 350px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.hero-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-card p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* -------------------------------------------
+   PILLS IN CARD
+-------------------------------------------- */
+.hero-pill {
+  border: 1.6px solid #c7c7ff;
+  color: #4b4bb6;
+  background: #f7f7ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  width: max-content;
+  margin-bottom: 8px;
+  transition: 0.2s ease;
+}
+
+.hero-pill:hover {
+  background: #ececff;
+} 
+
+@media (max-width: 600px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+
+  .swiper-pagination-bullets {
+    bottom: -4px;
+    
+  }
+}
+

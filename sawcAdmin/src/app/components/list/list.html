@@ -1,0 +1,75 @@
+<div class="container">
+    <div class="header">
+        <h2>
+            {{ entityType() === 'ngos' ? 'NGO Management' : 'Volunteer Management' }}
+        </h2>
+        <button mat-button (click)="routeToPage('form')" style="background-color: blueviolet;color: white;">+ Add
+            new {{type}}</button>
+    </div>
+    <div style="display: flex;justify-content: space-between;">
+        <div class="export">
+            <button mat-stroked-button (click)="copyToClipboard()">Copy</button>
+            <button mat-stroked-button (click)="exportCSV()">CSV</button>
+            <button mat-stroked-button (click)="exportExcel()">Excel</button>
+            <button mat-stroked-button (click)="exportPDF()">PDF</button>
+            <button mat-stroked-button (click)="printTable()">Print</button>
+        </div>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Search</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="name, email, location" />
+        </mat-form-field>
+    </div>
+
+    <table mat-table [dataSource]="dataSource">
+
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let row">{{ row.firstName }} {{row.lastName}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="location">
+            <th mat-header-cell *matHeaderCellDef>Location</th>
+            <td mat-cell *matCellDef="let row">{{ row.city }},{{row.country}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let row">
+                <button style="color: white;" [class]="row.status">
+                    {{ row.status }}
+                </button>
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let row">
+                <button mat-button color="primary" (click)="view(row.id)">View</button>
+                <button mat-button color="accent" (click)="edit(row.id)">Edit</button>
+                <button mat-button color="warn" (click)="delete(row.id)">Delete</button>
+
+                <span *ngIf="row.status=='pending'" class="action">
+                    <button mat-button class="approve" style="color: white;" (click)="approve(row)">Approve</button>
+                    <button mat-button class="reject" style="color: white;" (click)="reject(row)">Reject</button>
+                </span>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <mat-paginator
+    [length]="dataSource.data.length"
+  [pageSize]="5"
+  [pageSizeOptions]="[5]"
+  showFirstLastButtons>
+</mat-paginator>
+
+</div>

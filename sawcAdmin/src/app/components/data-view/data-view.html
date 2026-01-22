@@ -1,0 +1,111 @@
+<ng-container *ngIf="!loading">
+
+  <mat-card class="profile-card">
+
+    <!-- HEADER -->
+    <div class="header">
+      <img *ngIf="entity.avatar" [src]="'http://localhost:3000/uploads/' + entity.avatar" class="avatar" alt="Avatar" />
+      <img *ngIf="entity.logo " [src]="'http://localhost:3000/uploads/' + entity.logo" class="avatar" alt="Avatar" />
+
+      <div class="header-text">
+        <h2>
+          {{ entity.title }} {{ entity.firstName }} {{ entity.lastName }}
+        </h2>
+
+        <p class="role">{{ entity.role }}</p>
+
+        <mat-chip [color]="entity.status === 'approved' ? 'primary' : 'warn'" selected>
+          {{ entity.status | uppercase }}
+        </mat-chip>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- BASIC INFO -->
+    <div class="section">
+      <h3>Basic Information</h3>
+
+      <div class="grid">
+        <div><strong>Email:</strong> {{ entity.email }}</div>
+        <div><strong>Phone:</strong> {{ entity.phone }}</div>
+        <div><strong>Availability:</strong> {{ entity.availability }}</div>
+        <div>
+          <strong>Linked Group:</strong>
+          {{ entity.linkedGroup ? 'Yes' : 'No' }}
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- LOCATION -->
+    <div class="section">
+      <h3>Location</h3>
+
+      <div class="grid">
+        <div><strong>Address:</strong> {{ entity.address }}</div>
+        <div><strong>City:</strong> {{ entity.city }}</div>
+        <div><strong>State:</strong> {{ entity.state }}</div>
+        <div><strong>Country:</strong> {{ entity.country }}</div>
+        <div><strong>Postal Code:</strong> {{ entity.postalCode }}</div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <h3>Skills & Work Areas</h3>
+
+      <p><strong>Skills:</strong> {{ entity.skills }}</p>
+      <p><strong>Work Areas:</strong> {{ entity.workAreas }}</p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- SOCIAL -->
+    <div class="section">
+      <h3>Social Links</h3>
+
+      <div class="grid">
+        <div *ngIf="entity.website">
+          <strong>Website:</strong> {{ entity.website }}
+        </div>
+
+        <div *ngIf="entity.instagram">
+          <strong>Instagram:</strong> {{ entity.instagram }}
+        </div>
+
+        <div *ngIf="entity.facebook">
+          <strong>Facebook:</strong> {{ entity.facebook }}
+        </div>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+    <!-- banner -->
+    <div *ngIf="entity.banner">
+      <h3>Banner</h3>
+      <img [src]="'http://localhost:3000/uploads/' + entity.banner" alt="">
+    </div>
+    <!-- GALLERY -->
+    <div class="section" *ngIf="entity.gallery?.length || entity.images?.length">
+      <h3>Gallery</h3>
+
+    </div>
+    <div class="gallery">
+      <img *ngFor="let img of entity.gallery" [src]="'http://localhost:3000/uploads/' + img" alt="Gallery image" />
+      <img *ngFor="let img of entity.images" [src]="'http://localhost:3000/uploads/' + img" alt="Gallery image" />
+    </div>
+    
+
+  </mat-card>
+
+</ng-container>
+
+<ng-template #loader *ngIf="loading">
+  <div class="loader">
+    <mat-spinner></mat-spinner>
+  </div>
+</ng-template>

@@ -1,0 +1,110 @@
+mat-form-field{
+    margin-right: 1.2rem;
+    margin-bottom: 0.1rem;
+    width: 23%;
+}
+.ngo-form{
+    margin: auto;
+    width: 95vw;
+    
+}
+.input-field{
+    margin-right: 1.2rem;
+    margin-bottom: 0.1rem;
+    width: 23%;
+}
+
+
+
+/* ================= GRID SYSTEM ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grid .full {
+  grid-column: span 4;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid .full {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .grid .full {
+    grid-column: span 1;
+  }
+}
+
+/* ================= MATERIAL FIELDS ================= */
+mat-form-field {
+  width: 100%;
+}
+
+/* Reduce field height (closer to MUI size="small") */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-container-height: 48px;
+}
+
+/* ================= FILE INPUTS ================= */
+.file-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-label {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+.file-field button {
+  width: fit-content;
+}
+
+/* ================= CHECKBOX ================= */
+mat-checkbox {
+  margin: 16px 0 24px;
+}
+
+/* ================= LOGIN SECTION ================= */
+.login-title {
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+button[mat-raised-button] {
+  margin-top: 24px;
+  border-radius: 20px;
+  padding: 8px 28px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* ================= ERROR TEXT ================= */
+mat-error {
+  font-size: 12px;
+}
+
+/* ================= SMALL UX POLISH ================= */
+textarea {
+  resize: vertical;
+}
